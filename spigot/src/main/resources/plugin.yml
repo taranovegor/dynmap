@@ -2,6 +2,7 @@ name: dynmap
 main: org.dynmap.bukkit.DynmapPlugin
 version: "${fullVersion}"
 api-version: 1.13
+folia-supported: true
 authors: [mikeprimm]
 website: "https://github.com/webbukkit/dynmap"
 softdepend: [ Permissions, PermissionEx, bPermissions, PermissionsBukkit, GroupManager, LuckPerms, Vault, SkinsRestorer ]
