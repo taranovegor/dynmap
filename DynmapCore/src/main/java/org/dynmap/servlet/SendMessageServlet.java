@@ -62,6 +62,37 @@ public class SendMessageServlet extends HttpServlet {
     	}
     	return false;
     }
+    /** Removes every character except letters, digits, '_' and '-' from a name given by a web chat client. */
+    public static String cleanClientName(String name) {
+        return name.replaceAll("[^\\p{L}\\p{N}_-]", "");
+    }
+
+    /**
+     * Returns the nearest address in the X-Forwarded-For chain that is not a trusted proxy.
+     * Proxies append the address they saw, so only the entries from the right are reliable.
+     * Returns the remote address when the header is missing, has an invalid entry or lists only trusted proxies.
+     */
+    private String clientAddress(String remoteAddr, String forwardedFor) {
+        if (forwardedFor == null) {
+            return remoteAddr;
+        }
+        String[] chain = forwardedFor.split(",");
+        for (int i = chain.length - 1; i >= 0; i--) {
+            String addr = chain[i].trim();
+            if (addr.isEmpty()) {
+                continue;
+            }
+            try {
+                if (!trustedProxy(addr)) {
+                    return addr;
+                }
+            } catch (IllegalArgumentException iax) {
+                return remoteAddr;
+            }
+        }
+        return remoteAddr;
+    }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         byte[] bytes;
@@ -96,22 +127,14 @@ public class SendMessageServlet extends HttpServlet {
             if (userID.equals(LoginServlet.USERID_GUEST)) {
                 message.name = "";
                 if (trustclientname) {
-                    message.name = String.valueOf(o.get("name"));
+                    message.name = cleanClientName(String.valueOf(o.get("name")));
                 }
                 boolean isip = true;
                 if ((message.name == null) || message.name.equals("")) {
                     /* If from trusted proxy, check for client */
                     String rmtaddr = request.getRemoteAddr(); 
                     if (this.trustedProxy(rmtaddr)) {	// If remote address is valid trusted proxy
-                        /* If proxied client address, get original IP */
-                        if (request.getHeader("X-Forwarded-For") != null) {
-                        	// Split list, since addresses after first are proxy chain
-                            String[] proxyAddrs = request.getHeader("X-Forwarded-For").split(",");
-                            // We only want first - any others are proxies that our local proxy was willing to pass to us
-                            message.name = proxyAddrs[0].trim();
-                        } else {
-                            message.name = String.valueOf(o.get("name"));
-                        }
+                        message.name = clientAddress(rmtaddr, request.getHeader("X-Forwarded-For"));
                     }
                     else
                         message.name = request.getRemoteAddr();

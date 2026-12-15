@@ -15,6 +15,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.dynmap.servlet.SendMessageServlet;
 import org.dynmap.storage.MapStorage;
 import org.dynmap.utils.BufferInputStream;
 import org.dynmap.utils.BufferOutputStream;
@@ -409,6 +410,9 @@ public class JsonFileClientUpdateComponent extends ClientUpdateComponent {
 			}
 			if (cts > lastChatTimestamp) {
 				String name = String.valueOf(o.get("name"));
+				if(trust_client_name) {
+					name = SendMessageServlet.cleanClientName(name);
+				}
 				String ip = String.valueOf(o.get("ip"));
 				String uid = null;
 				Object usr = o.get("userid");
