@@ -41,9 +41,9 @@ class MarkerImpl implements Marker {
     MarkerImpl(String id, String lbl, boolean markup, String world, double x, double y, double z, MarkerIconImpl icon, boolean persistent, MarkerSetImpl set) {
         markerid = id;
         if(lbl != null)
-            label = markup ? lbl : Client.encodeForHTML(lbl);
+            label = markup ? Client.sanitizeHTML(lbl) : Client.encodeForHTML(lbl);
         else
-            label = markup ? id : Client.encodeForHTML(lbl);
+            label = markup ? Client.sanitizeHTML(id) : Client.encodeForHTML(lbl);
         this.markup = markup;
         this.x = x; this.y = y; this.z = z;
         this.world = world;
