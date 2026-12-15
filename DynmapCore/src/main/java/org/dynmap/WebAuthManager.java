@@ -11,6 +11,7 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.Set;
 
@@ -267,7 +268,7 @@ public class WebAuthManager {
         for(DynmapWorld w : core.getMapManager().getWorlds()) {
             if(w.isProtected()) {
                 String perm = "world." + w.getName();
-                sb.append("  \'").append(esc(w.getName())).append("\' => \'");
+                sb.append("  \'").append(esc(w.getName().toLowerCase(Locale.ROOT))).append("\' => \'");
                 for(String uid : pwdhash_by_userid.keySet()) {
                     if(core.getServer().checkPlayerPermission(uid, perm)) {
                         sb.append("[").append(esc(uid)).append("]");
@@ -287,7 +288,7 @@ public class WebAuthManager {
         sb.append("$mapaccess = array(\n");
         for(String id : mid) {
             String perm = "map." + id;
-            sb.append("  \'").append(esc(id)).append("\' => \'");
+            sb.append("  \'").append(esc(id.toLowerCase(Locale.ROOT))).append("\' => \'");
             for(String uid : pwdhash_by_userid.keySet()) {
                 if(core.getServer().checkPlayerPermission(uid, perm)) {
                     sb.append("[").append(esc(uid)).append("]");

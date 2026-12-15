@@ -40,8 +40,10 @@ $uid = '[' . strtolower($userid) . ']';
 
 $world = $parts[0];
 
-if (isset($worldaccess[$world])) {
-    $ss = stristr($worldaccess[$world], $uid);
+$worldkey = strtolower($world);
+
+if (isset($worldaccess[$worldkey])) {
+    $ss = stristr($worldaccess[$worldkey], $uid);
     if ($ss === false) {
         $fname = "../images/blank.png";
     }
@@ -53,8 +55,9 @@ if (count($parts) > 2) {
         $prefix = substr($prefix, 0, $plen - 4);
     }
     $mapid = $world . "." . $prefix;
-    if (isset($mapaccess[$mapid])) {
-        $ss = stristr($mapaccess[$mapid], $uid);
+    $mapkey = strtolower($mapid);
+    if (isset($mapaccess[$mapkey])) {
+        $ss = stristr($mapaccess[$mapkey], $uid);
         if ($ss === false) {
             $fname = "../images/blank.png";
         }

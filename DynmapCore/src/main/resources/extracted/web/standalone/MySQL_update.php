@@ -37,8 +37,10 @@ if ($loginenabled) {
 $useridlc = strtolower($userid);
 $uid = '[' . $useridlc . ']';
 
-if (isset($worldaccess[$world])) {
-    $ss = stristr($worldaccess[$world], $uid);
+$worldkey = strtolower($world);
+
+if (isset($worldaccess[$worldkey])) {
+    $ss = stristr($worldaccess[$worldkey], $uid);
     if ($ss === false) {
         echo "{ \"error\": \"access-denied\" }";
         return;

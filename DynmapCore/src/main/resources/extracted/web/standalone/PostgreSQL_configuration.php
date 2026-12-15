@@ -37,7 +37,7 @@ if (!$loginenabled) {
     for ($i = 0; $i < $wcnt; $i++) {
         $w = $json->worlds[$i];
         if ($w->protected) {
-            $ss = stristr($worldaccess[$w->name], $uid);
+            $ss = stristr($worldaccess[strtolower($w->name)], $uid);
             if ($ss !== false) {
                 $newworlds[] = $w;
             } else {
@@ -52,7 +52,7 @@ if (!$loginenabled) {
             for ($j = 0; $j < $mcnt; $j++) {
                 $m = $w->maps[$j];
                 if ($m->protected) {
-                    $ss = stristr($mapaccess[$w->name . '.' . $m->prefix], $uid);
+                    $ss = stristr($mapaccess[strtolower($w->name . '.' . $m->prefix)], $uid);
                     if ($ss !== false) {
                         $newmaps[] = $m;
                     }
