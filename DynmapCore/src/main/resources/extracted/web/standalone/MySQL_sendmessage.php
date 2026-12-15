@@ -25,7 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $lastchat < time()) {
     $micro = microtime(true);
     $timestamp = round($micro * 1000.0);
 
-    $data = json_decode(trim(file_get_contents('php://input')));
+    $input = json_decode(trim(file_get_contents('php://input')));
+    if (!is_object($input)) {
+        echo "{ \"error\" : \"bad-format\" }";
+        exit;
+    }
+    $data = new stdClass();
+    $data->name = isset($input->name) ? (string) $input->name : '';
+    $data->message = isset($input->message) ? (string) $input->message : '';
     $data->timestamp = $timestamp;
     $data->ip = $_SERVER['REMOTE_ADDR'];
     if (isset($_SESSION['userid'])) {
