@@ -155,7 +155,7 @@ public class MapStorageResourceHandler extends AbstractHandler {
         out.flush();
     }
 
-    private static boolean isSafeMarkerPath(String uri) {
+    static boolean isSafeMarkerPath(String uri) {
         return !(uri.contains("..") || uri.indexOf('\\') >= 0 || uri.indexOf(':') >= 0 || uri.startsWith("/"));
     }
 

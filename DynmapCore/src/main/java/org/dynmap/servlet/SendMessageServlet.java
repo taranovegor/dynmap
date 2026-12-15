@@ -72,7 +72,7 @@ public class SendMessageServlet extends HttpServlet {
      * Proxies append the address they saw, so only the entries from the right are reliable.
      * Returns the remote address when the header is missing, has an invalid entry or lists only trusted proxies.
      */
-    private String clientAddress(String remoteAddr, String forwardedFor) {
+    String clientAddress(String remoteAddr, String forwardedFor) {
         if (forwardedFor == null) {
             return remoteAddr;
         }
