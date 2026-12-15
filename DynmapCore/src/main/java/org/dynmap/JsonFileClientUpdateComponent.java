@@ -419,6 +419,10 @@ public class JsonFileClientUpdateComponent extends ClientUpdateComponent {
 				lastChatTimestamp = cts;
 				if(init_skip)
 					continue;
+				if((uid == null) && (req_login || core.getLoginRequired())) {
+					Log.info("Ignore message from '" + ip + "' - web chat requires login");
+					continue;
+				}
 				if(uid == null) {
 					if((!trust_client_name) || (name == null) || (name.equals(""))) {
 						if(ip != null)
