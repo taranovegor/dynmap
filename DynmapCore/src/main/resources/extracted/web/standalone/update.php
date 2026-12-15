@@ -21,7 +21,7 @@ if (strcmp($userid, '-guest-')) {
 
 header('Content-type: text/plain; charset=utf-8');
 
-if (strpos($world, '/') || strpos($world, '\\')) {
+if (!is_string($world) || $world === '' || strpbrk($world, '/\\') !== false) {
     echo "{ \"error\": \"invalid-world\" }";
     return;
 }

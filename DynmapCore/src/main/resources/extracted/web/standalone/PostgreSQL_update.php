@@ -23,7 +23,7 @@ if (strcmp($userid, '-guest-')) {
 
 header('Content-type: application/json; charset=utf-8');
 
-if (strpos($world, '/') || strpos($world, '\\') || empty($world)) {
+if (!is_string($world) || $world === '' || strpbrk($world, '/\\') !== false) {
     echo "{ \"error\": \"invalid-world\" }";
     return;
 }
