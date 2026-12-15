@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - v3.0-community-edition
+      - feat/folia-26.1
     tags:
       - 'ce-[0-9]*'
   workflow_dispatch:
