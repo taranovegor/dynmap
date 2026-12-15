@@ -45,8 +45,9 @@ public class MapStorageResourceHandler extends AbstractHandler {
         int soff = 0, eoff;
         // We're handling this request
         baseRequest.setHandled(true);
-        if(core.getLoginRequired()
-            && request.getSession(true).getAttribute(LoginServlet.USERID_ATTRIB) == null){
+        String userid = (String) request.getSession(true).getAttribute(LoginServlet.USERID_ATTRIB);
+        if (core.getLoginRequired()
+            && (userid == null || LoginServlet.USERID_GUEST.equals(userid))) {
             response.sendError(HttpStatus.UNAUTHORIZED_401);
             return;
         }
