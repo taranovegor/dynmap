@@ -41,9 +41,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $lastchat < time()) {
             $data->userid = $uid;
         }
     }
-    if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+    if (isset($_SERVER['HTTP_X_FORWARDED_FOR']) && in_array($_SERVER['REMOTE_ADDR'], array('127.0.0.1', '::1'), true)) {
         $proxy = array_map('trim', explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']));
-        $data->ip = $proxy[0];
+        $forwarded = end($proxy);
+        if (filter_var($forwarded, FILTER_VALIDATE_IP) !== false) {
+            $data->ip = $forwarded;
+        }
     }
     if (is_readable('dynmap_webchat.json')) {
         $old_messages = json_decode(file_get_contents('dynmap_webchat.json'), true);
