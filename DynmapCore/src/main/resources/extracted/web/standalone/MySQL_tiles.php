@@ -20,7 +20,7 @@ if (strcmp($userid, '-guest-')) {
 }
 
 $path = htmlspecialchars($_REQUEST['tile']);
-if ((!isset($path)) || strstr($path, "..")) {
+if ((!isset($path)) || strstr($path, "..") || strpos($path, '\\') !== false || preg_match('#(^|/)\.?(/|$)#', $path)) {
     header('HTTP/1.0 500 Error');
     echo "<h1>500 Error</h1>";
     echo "Bad marker: " . $path;
