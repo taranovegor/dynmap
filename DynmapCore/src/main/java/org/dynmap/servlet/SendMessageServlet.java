@@ -117,9 +117,10 @@ public class SendMessageServlet extends HttpServlet {
             JSONObject o = null;
             try {
                 o = (JSONObject)parser.parse(reader);
-            } catch (ParseException e) {
+            } catch (ParseException | ClassCastException e) {
                 error = "bad-format";
                 ok = false;
+                o = new JSONObject();
             }
 
             final Message message = new Message();

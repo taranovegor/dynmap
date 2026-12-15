@@ -80,7 +80,6 @@ public class LoginServlet extends HttpServlet {
             String passcode = req.getParameter("j_passcode");
             if((pwd == null) || (vpwd == null) || (pwd.equals(vpwd) == false)) {
                 resp.sendRedirect(LOGIN_PAGE + "?error=verifyfailed");
-                sendResponse(resp, "verifyfailed");
             }
             else if(core.registerLogin(uid, pwd, passcode)) {    /* Good registration? */
                 sess.setAttribute(USERID_ATTRIB, uid);
