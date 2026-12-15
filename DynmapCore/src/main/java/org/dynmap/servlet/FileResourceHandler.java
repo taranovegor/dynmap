@@ -13,6 +13,28 @@ import java.lang.reflect.Field;
 import java.lang.Class;
 
 public class FileResourceHandler extends ResourceHandler {
+    private File blockedDirectory;
+
+    /** Files inside this directory are never served. Tiles go through MapStorageResourceHandler, which checks access. */
+    public void setBlockedDirectory(File dir) {
+        try {
+            blockedDirectory = (dir != null) ? dir.getCanonicalFile() : null;
+        } catch (IOException iox) {
+            blockedDirectory = dir;
+        }
+    }
+
+    private boolean isBlocked(File file) {
+        if (blockedDirectory == null) return false;
+        try {
+            String path = file.getCanonicalPath();
+            String blocked = blockedDirectory.getPath();
+            return path.equals(blocked) || path.startsWith(blocked + File.separator);
+        } catch (IOException iox) {
+            return true;
+        }
+    }
+
     private static String getNormalizedPath(String p) {
         p = p.replace('\\', '/');
         String[] tok = p.split("/");
@@ -52,6 +74,11 @@ public class FileResourceHandler extends ResourceHandler {
         }
         File file = resource.getFile();
         if (file == null) {
+            return;
+        }
+        if (isBlocked(file)) {
+            baseRequest.setHandled(true);
+            response.sendError(404);
             return;
         }
     	if(!target.equals(normalizedTarget)){

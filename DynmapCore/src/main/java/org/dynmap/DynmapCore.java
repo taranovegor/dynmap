@@ -987,6 +987,7 @@ public class DynmapCore implements DynmapCommonAPI {
                 this.setRedirectWelcome(false);
                 this.setDirectoriesListed(true);
                 this.setBaseResource(createFileResource(getFile(getWebPath()).getAbsolutePath()));
+                this.setBlockedDirectory(tilesDirectory);
             }};
             try {
                 fileResourceHandler.doStart();
