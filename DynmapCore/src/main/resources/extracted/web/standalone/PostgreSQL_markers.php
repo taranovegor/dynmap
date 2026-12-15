@@ -36,6 +36,14 @@ if (($parts[0] != "faces") && ($parts[0] != "_markers_")) {
     exit();
 }
 
+if (($parts[0] == "_markers_") && (count($parts) == 2) && preg_match('/^marker_(.+)\.json$/', $parts[1], $markerworld)) {
+    $worldkey = strtolower($markerworld[1]);
+    if (isset($worldaccess[$worldkey]) && (stristr($worldaccess[$worldkey], '[' . strtolower($userid) . ']') === false)) {
+        header('HTTP/1.0 404 Not Found');
+        exit();
+    }
+}
+
 initDbIfNeeded();
 
 if ($parts[0] == "faces") {
