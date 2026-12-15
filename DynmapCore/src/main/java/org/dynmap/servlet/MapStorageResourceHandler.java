@@ -154,7 +154,15 @@ public class MapStorageResourceHandler extends AbstractHandler {
         out.flush();
     }
 
+    private static boolean isSafeMarkerPath(String uri) {
+        return !(uri.contains("..") || uri.indexOf('\\') >= 0 || uri.indexOf(':') >= 0 || uri.startsWith("/"));
+    }
+
     private void handleMarkers(HttpServletResponse response, String uri) throws IOException, ServletException {
+        if (!isSafeMarkerPath(uri)) {
+            response.sendError(HttpStatus.NOT_FOUND_404);
+            return;
+        }
         String[] suri = uri.split("/");
         // If json file in last part
         if ((suri.length == 1) && suri[0].startsWith("marker_") && suri[0].endsWith(".json")) {
@@ -168,6 +176,10 @@ public class MapStorageResourceHandler extends AbstractHandler {
         // If png, make marker ID
         if (suri[suri.length-1].endsWith(".png")) {
             BufferInputStream bis = core.getDefaultMapStorage().getMarkerImage(uri.substring(0, uri.length()-4));
+            if (bis == null) {
+                response.sendError(HttpStatus.NOT_FOUND_404);
+                return;
+            }
             // Got image, package up for response
             response.setIntHeader("Content-Length", bis.length());
             response.setContentType("image/png");
